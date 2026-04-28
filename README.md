@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KL Rahul Intelligence Dashboard
+
+A premium single-page cricket data-story website dedicated exclusively to KL Rahul. The project is built as a portfolio-level sports analytics product: cinematic visuals, interactive charts, typed mock data, reusable components, and a real-data-ready architecture.
+
+## Highlights
+
+- Cinematic hero with abstract cricket visuals and animated career counters
+- Career overview dashboard with stat cards, radial summaries, and format run share
+- Since-debut leaderboard with format tabs, filters, and KL Rahul highlighting
+- Animated run race with play/pause controls and timeline scrubber
+- Expandable format deep dives for Tests, ODIs, T20Is, IPL, and First-class cricket
+- Premium IPL chapter with season trends, franchise runs, phase analysis, heatmap, and venue cards
+- Reusable wagon-wheel shot map built from typed mock shot-direction data
+- Boundary, venue, opponent, partnership, player comparison, timeline, and news-ready sections
+- Dark/light theme toggle with premium dark mode as default
+
+## Tech Stack
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Recharts
+- Lucide React
+
+## Data Architecture
+
+Mock data is typed and split by domain under `src/data`, making it straightforward to replace with real feeds later:
+
+- `klRahulCareer.ts`
+- `formatStats.ts`
+- `iplStats.ts`
+- `sinceDebutRankings.ts`
+- `barChartRace.ts`
+- `venues.ts`
+- `opponents.ts`
+- `partnerships.ts`
+- `achievements.ts`
+- `wagonWheelMock.ts`
+- `newsMock.ts`
+- `comparisons.ts`
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Roadmap
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace mock data with real cricket APIs or curated stat feeds
+- Add richer scroll-driven narrative transitions
+- Improve mobile-specific chart interactions
+- Add screenshot assets and live deployment links
+- Create deeper match, tournament, and phase-level drilldowns
