@@ -1,36 +1,46 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "dark";
-    return (window.localStorage.getItem("kl-theme") as "dark" | "light" | null) ?? "dark";
-  });
+  const [light, setLight] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("light", theme === "light");
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
-  function toggleTheme() {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    window.localStorage.setItem("kl-theme", next);
-    document.documentElement.classList.toggle("light", next === "light");
-    document.documentElement.classList.toggle("dark", next === "dark");
-  }
+    document.documentElement.classList.toggle("light", light);
+  }, [light]);
 
   return (
     <button
-      type="button"
-      onClick={toggleTheme}
-      className="fixed right-4 top-4 z-50 grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] bg-[var(--glass-strong)] text-[var(--text-strong)] shadow-2xl backdrop-blur transition hover:scale-105"
-      aria-label="Toggle color theme"
-      title="Toggle theme"
+      onClick={() => setLight((v) => !v)}
+      aria-label="Toggle theme"
+      style={{
+        position: "fixed",
+        top: 24,
+        right: 24,
+        zIndex: 50,
+        background: "var(--card-bg)",
+        border: "1px solid var(--card-border)",
+        borderRadius: 6,
+        padding: "6px 14px",
+        color: "var(--muted)",
+        fontFamily: "'Barlow Condensed', sans-serif",
+        fontSize: 11,
+        fontWeight: 600,
+        letterSpacing: "0.22em",
+        textTransform: "uppercase",
+        cursor: "pointer",
+        transition: "color 0.15s, border-color 0.15s",
+      }}
+      onMouseEnter={(e) => {
+        (e.currentTarget as HTMLButtonElement).style.color = "var(--gold)";
+        (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--gold-edge)";
+      }}
+      onMouseLeave={(e) => {
+        (e.currentTarget as HTMLButtonElement).style.color = "var(--muted)";
+        (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--card-border)";
+      }}
     >
-      {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+      {light ? "Dark" : "Light"}
     </button>
   );
 }

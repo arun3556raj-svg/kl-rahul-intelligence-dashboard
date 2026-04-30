@@ -2,6 +2,7 @@
 
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
 import { formatNumber } from "@/lib/utils";
 
 type AnimatedCounterProps = {
@@ -9,9 +10,10 @@ type AnimatedCounterProps = {
   prefix?: string;
   suffix?: string;
   className?: string;
+  style?: CSSProperties;
 };
 
-export function AnimatedCounter({ value, prefix = "", suffix = "", className }: AnimatedCounterProps) {
+export function AnimatedCounter({ value, prefix = "", suffix = "", className, style }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const numericValue = typeof value === "number" ? value : Number.NaN;
@@ -26,7 +28,7 @@ export function AnimatedCounter({ value, prefix = "", suffix = "", className }: 
 
   if (Number.isNaN(numericValue)) {
     return (
-      <span ref={ref} className={className}>
+      <span ref={ref} className={className} style={style}>
         {prefix}
         {value}
         {suffix}
@@ -35,7 +37,7 @@ export function AnimatedCounter({ value, prefix = "", suffix = "", className }: 
   }
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} style={style}>
       {prefix}
       <motion.span>{rounded}</motion.span>
       {suffix}
